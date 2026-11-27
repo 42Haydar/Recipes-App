@@ -1,49 +1,70 @@
+/* This styles the whole page background and text */
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background-color: rgb(15, 155, 34); 
+  background-color: black;
   color: white;
   text-align: center;
 }
 
+/* This is the main homepage container that holds the background image */
+.app {
+  background-image: url('/homepageimage.jpeg');
+  background-size: cover; 
+  background-position: center; 
+  min-height: 100vh;
+  display: flex; 
+  flex-direction: column;
+}
 
+/* This styles the top navigation bar */
 .navbar {
   background-color: rgb(8, 92, 33);
   padding: 15px;
   display: flex;
-  justify-content: space-between; 
-  align-items: center;
+  justify-content: space-between; /* Pushes logo to the left, links to the right */
+  align-items: center; /* Centers items vertically */
 }
 
+/* This styles the white "Recipes App" logo box */
 .logo {
   margin: 0;
   background-color: white;
-  color: rgb(8, 92, 33); 
+  color: rgb(8, 92, 33);
   padding: 5px 15px;
-  border-radius: 20px; 
+  border-radius: 20px; /* Makes the corners round */
   font-size: 20px;
   font-weight: bold;
 }
 
+/* This styles the list that holds the Home and About links */
 .nav-links {
-  list-style: none;
+  list-style: none; /* Removes the bullet points */
   display: flex;
-  gap: 15px;
+  gap: 15px; /* Adds space between the links */
   margin: 0;
   padding: 0;
 }
 
-.nav-links a {
+/* This styles the clickable link words */
+.nav-links li {
   color: white;
-  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer; /* Makes the mouse turn into a hand when hovering over button*/
 }
 
-
+/* This styles the middle section of the homepage */
 .main-section {
-  padding: 60px 20px; 
+  padding: 60px 20px;
+  flex: 1; /* This pushes the footer to the bottom of the screen */
 }
 
+/* Adds a dark shadow to text so it is easy to read over background images */
+h1, h2, p {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
 
+/* This styles the white buttons */
 .cta-btn {
   padding: 10px 20px;
   margin: 5px;
@@ -55,7 +76,50 @@ body {
   cursor: pointer;
 }
 
+/* Changes the button color when you hover over it */
 .cta-btn:hover {
   background-color: lightgray;
 }
 
+/* This styles the bottom footer bar */
+.footer {
+  background-color: rgb(8, 92, 33);
+  padding: 15px;
+  margin-top: auto;
+}
+
+/* This styles the dark boxes that hold the recipes on Pages 1, 2, and 3 */
+.recipe-card {
+  background-color: rgba(0, 0, 0, 0.8); /* Makes a see-through black box */
+  margin: 10px auto;
+  padding: 20px;
+  max-width: 600px; /* Stops the box from getting too wide */
+  border-radius: 10px; /* Rounds the corners */
+  text-align: left; /* Makes the recipe text align to the left */
+}
+
+/* This Media Query makes the app look good on mobile phones (smaller screens) */
+@media (max-width: 768px) {
+  
+  /* Stacks the navbar logo and links on top of each other */
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Stacks the links on top of each other */
+  .nav-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Makes the main titles smaller on phones */
+  h1 {
+    font-size: 24px;
+  }
+  
+  /* Makes the recipe boxes fit nicely on a narrow phone screen */
+  .recipe-card {
+    width: 90%;
+  }
+}

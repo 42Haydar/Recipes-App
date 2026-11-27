@@ -1,28 +1,39 @@
-import express from 'express'
-import mongoose from 'mongoose'
-import dotenv from 'dotenv'
-import ViteExpress from 'vite-express'
+// Importing the tools we need: Express for the server, ViteExpress to connect to React, and Mongoose for MongoDB
+import express from "express";
+import ViteExpress from "vite-express";
+import mongoose from "mongoose";
 
-// load variables from .env file
-dotenv.config()
+// Starting the Express app
+const app = express();
 
-const app = express()
-const PORT = process.env.PORT || 3000
+// Connecting to our MongoDB cloud database
+mongoose.connect("mongodb+srv://haydarosman22_db_user:ixCRvW14s2NZ58X5@clusterh.cwyrnqj.mongodb.net/?retryWrites=true&w=majority")
+  .then(() => console.log("MongoDB Connected Successfully!"));
 
-// convert any arriving JSON text into a usable JavaScript object
-app.use(express.json())
+// This tells the database what a "Recipe" should look like (the blueprint)
+const recipeSchema = new mongoose.Schema({
+  id: Number,
+  category: String,
+  country: String,
+  name: String,
+  ingredients: String,
+  steps: String
+});
 
-// connect to MongoDB
-// mongoose.connect(process.env.MONGODB_URI)
-//   .then(() => console.log('Connected to MongoDB'))
-//   .catch((err) => console.error('MongoDB connection error:', err))
+// Creating the model so we can search for recipes in the database
+const Recipe = mongoose.model("Recipe", recipeSchema);
 
-// test the route — visit /api/health to confirm
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok' })
-})
+// This is the route React uses to get the recipes
+app.get("/api/recipes", async (req, res) => {
+  // Find all recipes in the database and send them back as JSON
+  const recipes = await Recipe.find({});
+  res.json(recipes);
+});
 
-// serve the app with hot reload in dev, or built files in production
-ViteExpress.listen(app, PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`)
-})
+// Starting the server on port 3000
+const server = app.listen(3000, () => {
+  console.log("Server running on http://localhost:3000");
+});
+
+// Connecting Vite our Express server
+ViteExpress.bind(app, server);
